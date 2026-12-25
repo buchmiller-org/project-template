@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found</title>
+  <script>
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const firstSeg = window.location.pathname.split('/').filter(Boolean)[0];
+    const basePath = isLocal || !firstSeg ? '/' : '/' + firstSeg + '/';
+    document.write('<base href="' + basePath + '">');
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page" style="text-align: center; padding-top: 96px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 10px;">404</h1>
+    <p class="subtitle" style="margin: 0 auto 24px;">That page could not be found.</p>
+    <p style="display: flex; gap: 18px; justify-content: center;">
+      <a href="./" class="back-link">← Project Home</a>
+      <a href="/" class="back-link">← Main Hub</a>
+    </p>
+  </div>
+</body>
+
+</html>
